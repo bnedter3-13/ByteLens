@@ -1,0 +1,14 @@
+# Limitations
+
+1. **Unknown data provenance.** How the 512 byte values were extracted from files is not documented. Reading them as file bytes is a hypothesis supported by the data's structure, not confirmed fact. The class names (csv, …, xml) come from the dataset's accompanying materials and cannot be checked against the data itself.
+2. **255 versus 512 features.** The dataset's accompanying task description states that 255 features were collected per file, while the dataset has 512 feature columns (F0–F511). The difference is unexplained, and the data was used unchanged.
+3. **Near-duplicates and file independence.** The split keeps *exact* duplicate vectors on one side only. Near-duplicate rows can still appear on both sides. The data has no file or source identifier, so independence of the test files from the training files cannot be shown.
+4. **Conflicting labels.** 9 groups of identical vectors (286 rows) carry different labels. At least 170 errors are unavoidable, which caps accuracy at 99.64 %.
+5. **One final split, one seed.** All final results come from one group-aware split and model seed 42. Seed-to-seed variation of the final results was not measured.
+6. **Grouped split as a design choice.** The grouped split deliberately differs from the conventional stratified random split. Results are therefore not directly comparable with random-split benchmarks on the same data, and the choice has not been externally reviewed.
+7. **Adaptive model development.** Many configurations were compared on development data before the final evaluation. The final test rows were used once, but the selection process itself was not preregistered externally.
+8. **Earlier inspection of the test rows.** While the split was being built, diagnostics were computed on the rows that became the final test set: groups, duplicates and near-duplicates. These rows were not used for any model or configuration choice, but they were not completely untouched before the final evaluation. The project's integrity checks recorded this and a small number of other documented procedural exceptions; the outcome was a pass with documented exceptions, not an unconditional clean pass.
+9. **Small differences between top models.** LightGBM's lead over the Hybrid is small and comes from a single evaluation, so it does not establish a general ranking.
+10. **The after-SMOTE ANN trained for 4 epochs**, as selected by the frozen early-stopping rule. Whether this short training contributed to its lower accuracy was not tested.
+11. **SMOTE samples are synthetic** interpolations of standardised engineered features, not real files.
+12. **Environment.** The code was verified with Python 3.12.3 on macOS (arm64, CPU) with the package versions in `requirements.txt`. Identical numerical behaviour on other platforms is not claimed.

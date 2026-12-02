@@ -1,0 +1,8 @@
+# Versions used and verified in the project environment (Python 3.12.3, macOS arm64, CPU).
+numpy==2.5.5
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
+tensorflow==2.21.0
+matplotlib==3.11.2
+# tests
+pytest==9.2.0

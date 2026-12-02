@@ -1,0 +1,27 @@
+{
+  "description": "Group-aware split configuration used in the project. Rows with identical 512-value feature vectors form one group; StratifiedGroupKFold keeps every group on one side. The first seed whose fold passes all hard constraints (no shared group, every class present on both sides, evaluation fraction in range) is accepted.",
+  "final_test_split": {
+    "splitter": "sklearn.model_selection.StratifiedGroupKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "seed": 42,
+    "fallback_seeds": [43, 44, 45, 46, 47, 48, 49, 50, 51],
+    "evaluation_fold": 0,
+    "evaluation_fraction_range": [0.18, 0.22]
+  },
+  "internal_validation_split": {
+    "splitter": "sklearn.model_selection.StratifiedGroupKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "seed": 43,
+    "fallback_seeds": [44, 45, 46, 47, 48, 49, 50, 51, 52],
+    "evaluation_fold": 0,
+    "evaluation_fraction_range": [0.18, 0.22]
+  },
+  "grouped_cross_validation": {
+    "splitter": "sklearn.model_selection.StratifiedGroupKFold",
+    "n_splits": 3,
+    "shuffle": true,
+    "seed": 44
+  }
+}

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Data and model artifacts (not redistributable; see data/README.md)
+data/*.csv
+*.keras
+*.h5
+*.pkl
+*.npy
+*.npz
+*.lgb.txt
+
+# Generated outputs
+results/
+outputs/
+*.log
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
